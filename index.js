@@ -253,7 +253,7 @@ function openSettings() {
 
 /** Shows the persona's picture on a button, or the mask icon when there is no picture. */
 function setFace(img, fallback, id) {
-    const src = id && core.nameOf(id) ? core.avatarOf(id) : '';
+    const src = id && core.nameOf(id) ? (core.faceOf ? core.faceOf(id) : core.avatarOf(id)) : '';
     if (!src) {
         img.classList.add('psa_hidden');
         fallback.classList.remove('psa_hidden');
@@ -278,7 +278,7 @@ function refresh() {
         // the input-bar / floating button already shows the NPC's face, so the chip is only for 'off'
         el.chip.classList.toggle('psa_hidden', !id || !settings().showChip || settings().buttonMode !== 'off');
         if (id) {
-            el.chipImg.src = core.avatarOf(id);
+            el.chipImg.src = core.faceOf ? core.faceOf(id) : core.avatarOf(id);
             el.chipName.textContent = `${name}(으)로 말하는 중`;
         }
     }
